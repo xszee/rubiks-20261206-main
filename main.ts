@@ -7,7 +7,7 @@
 // holding the moves separated by single spaces, half-turn metric.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { solveAll } from './solver.mjs';
+import { solveAll, MOVE_NAMES } from './solver.mjs';
 
 const IN_DIR = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
@@ -22,5 +22,9 @@ const answers = solveAll(cubes);
 
 for (const id of ids) {
   mkdirSync(join(OUT_DIR, id), { recursive: true });
-  writeFileSync(join(OUT_DIR, id, 'solution.txt'), answers.get(id) + '\n');
+  const seq = answers.get(id) ?? [];
+  writeFileSync(
+    join(OUT_DIR, id, 'solution.txt'),
+    seq.map((m) => MOVE_NAMES[m]).join(' ') + '\n',
+  );
 }
